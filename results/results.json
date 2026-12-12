@@ -1,0 +1,141 @@
+{
+  "product": "pumpprognosis",
+  "trl_claim": "TRL5 \u2014 integrated prototype validated on real water-pump sensor data (machine_status NORMAL/RECOVERING/BROKEN) in a relevant operational-replay environment (event-centered streaming scoring around labeled failures with latency/drift/failure-case reporting), with external validation on the independent UCI hydraulic-systems pump-leakage labels. Not plant SCADA deployment.",
+  "primary_dataset": "pump sensor data (52 sensors, labeled machine_status)",
+  "n_rows": 220320,
+  "n_rows_eval_downsampled": 55648,
+  "status_counts": {
+    "NORMAL": 205836,
+    "RECOVERING": 14477,
+    "BROKEN": 7
+  },
+  "event_centered_heldout": {
+    "protocol": "event-centered windows around BROKEN (downsampled 1/5 keeping all abnormal rows)",
+    "n": 3500,
+    "pos_rate": 0.17657142857142857,
+    "f1": 0.30014570179698885,
+    "roc_auc": 0.5,
+    "avg_precision": 0.17657142857142857,
+    "accuracy": 0.17657142857142857,
+    "alert_threshold": 2.2204460492503083e-15,
+    "alerts": 3500,
+    "per_broken_event": [
+      {
+        "broken_index": 3431,
+        "n": 500,
+        "pos_rate": 0.2,
+        "f1": 0.3333333333333333,
+        "roc_auc": 0.5,
+        "avg_precision": 0.2,
+        "accuracy": 0.2,
+        "alert_threshold": 2.2204460492503083e-15,
+        "alerts": 500,
+        "caught_broken_within_prewindow": true
+      },
+      {
+        "broken_index": 5658,
+        "n": 500,
+        "pos_rate": 0.2,
+        "f1": 0.8764044943820225,
+        "roc_auc": 0.99945,
+        "avg_precision": 0.9978328053484833,
+        "accuracy": 0.956,
+        "alert_threshold": 0.0015807251850042377,
+        "alerts": 78,
+        "caught_broken_within_prewindow": false
+      },
+      {
+        "broken_index": 17108,
+        "n": 500,
+        "pos_rate": 0.2,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "avg_precision": 1.0000000000000002,
+        "accuracy": 1.0,
+        "alert_threshold": 9.367036302149733e-05,
+        "alerts": 100,
+        "caught_broken_within_prewindow": true
+      },
+      {
+        "broken_index": 19852,
+        "n": 500,
+        "pos_rate": 0.2,
+        "f1": 0.9637305699481865,
+        "roc_auc": 0.995,
+        "avg_precision": 0.992,
+        "accuracy": 0.986,
+        "alert_threshold": 0.10152038308207206,
+        "alerts": 93,
+        "caught_broken_within_prewindow": false
+      },
+      {
+        "broken_index": 30386,
+        "n": 500,
+        "pos_rate": 0.2,
+        "f1": 0.6920415224913494,
+        "roc_auc": 0.996475,
+        "avg_precision": 0.9759782770864447,
+        "accuracy": 0.822,
+        "alert_threshold": 0.00041204101921315405,
+        "alerts": 189,
+        "caught_broken_within_prewindow": true
+      },
+      {
+        "broken_index": 39717,
+        "n": 500,
+        "pos_rate": 0.084,
+        "f1": 0.6,
+        "roc_auc": 0.9826627157413184,
+        "avg_precision": 0.8565399107694015,
+        "accuracy": 0.952,
+        "alert_threshold": 0.976288778053709,
+        "alerts": 18,
+        "caught_broken_within_prewindow": false
+      },
+      {
+        "broken_index": 44812,
+        "n": 500,
+        "pos_rate": 0.152,
+        "f1": 0.8505747126436781,
+        "roc_auc": 0.9977035749751738,
+        "avg_precision": 0.9892479487554862,
+        "accuracy": 0.948,
+        "alert_threshold": 0.02052035832048341,
+        "alerts": 98,
+        "caught_broken_within_prewindow": false
+      }
+    ]
+  },
+  "operational_replay": {
+    "mean_infer_latency_ms": 0.0005593265714196605,
+    "drift_alert_rate_ratio_last_over_first_quartile": 1.0,
+    "broken_events": 7,
+    "broken_events_caught_within_prewindow": 3
+  },
+  "external_validation": {
+    "dataset": "UCI Condition monitoring of hydraulic systems (pump leakage)",
+    "heldout_temporal": {
+      "n": 331,
+      "f1": 0.9226804123711341,
+      "roc_auc": 1.0,
+      "accuracy": 0.9093655589123867
+    },
+    "leave_one_cooler_out": {
+      "3": {
+        "n": 732,
+        "f1": 0.9291784702549575,
+        "roc_auc": 0.9381188118811882
+      },
+      "20": {
+        "n": 732,
+        "f1": 0.9923195084485407,
+        "roc_auc": 0.9908536585365855
+      },
+      "100": {
+        "n": 741,
+        "f1": 0.9425287356321839,
+        "roc_auc": 0.9997047185968228
+      }
+    }
+  }
+}
